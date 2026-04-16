@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "fullName": "Иванов Иван Иванович",
+    "phone": "+7-999-123-45-67",
+    "email": "ivanov@mail.ru",
+    "passport": "4510 123456",
+    "birthDate": "1985-03-15",
+    "status": "Активный"
+  },
+  {
+    "id": 2,
+    "fullName": "Петрова Анна Сергеевна",
+    "phone": "+7-999-234-56-78",
+    "email": "petrova@yandex.ru",
+    "passport": "4511 234567",
+    "birthDate": "1990-07-22",
+    "status": "Активный"
+  },
+  {
+    "id": 3,
+    "fullName": "Сидоров Михаил Александрович",
+    "phone": "+7-999-345-67-89",
+    "email": "sidorov@gmail.com",
+    "passport": "4512 345678",
+    "birthDate": "1978-11-08",
+    "status": "VIP"
+  },
+  {
+    "id": 1776192586280,
+    "fullName": "джщджщ",
+    "name": "джщджщ",
+    "phone": "дщдщд",
+    "email": "дщдщдщ",
+    "birthDate": "",
+    "passport": "щдщд",
+    "status": "Активный",
+    "notes": ""
+  }
+]

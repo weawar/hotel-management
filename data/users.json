@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "$2a$10$N9qo8uLOickgx2ZMRZoMy.Mr/.cIqvVKbKbXK3eP0jD4QQYqVBLuW",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "username": "manager",
+    "password": "$2a$10$N9qo8uLOickgx2ZMRZoMy.Mr/.cIqvVKbKbXK3eP0jD4QQYqVBLuW",
+    "role": "manager"
+  },
+  {
+    "id": 3,
+    "username": "reception",
+    "password": "$2a$10$N9qo8uLOickgx2ZMRZoMy.Mr/.cIqvVKbKbXK3eP0jD4QQYqVBLuW",
+    "role": "receptionist"
+  }
+]

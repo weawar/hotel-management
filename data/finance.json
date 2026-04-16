@@ -1,0 +1,45 @@
+{
+  "transactions": [
+    {
+      "id": 1,
+      "type": "income",
+      "category": "Проживание",
+      "amount": 45000,
+      "date": "2024-01-15",
+      "description": "Оплата номеров"
+    },
+    {
+      "id": 2,
+      "type": "income",
+      "category": "Услуги",
+      "amount": 12000,
+      "date": "2024-01-15",
+      "description": "Спа и ресторан"
+    },
+    {
+      "id": 3,
+      "type": "expense",
+      "category": "Зарплата",
+      "amount": 195000,
+      "date": "2024-01-10",
+      "description": "Зарплата персоналу"
+    },
+    {
+      "id": 4,
+      "type": "expense",
+      "category": "Коммунальные",
+      "amount": 25000,
+      "date": "2024-01-05",
+      "description": "Электричество, вода"
+    },
+    {
+      "id": 5,
+      "type": "income",
+      "category": "Бронирования",
+      "amount": 35000,
+      "date": "2024-01-14",
+      "description": "Предоплаты"
+    }
+  ],
+  "balance": 0
+}

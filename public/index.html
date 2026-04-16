@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏨 Гранд Отель - Система управления</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏨%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Экран загрузки -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Загрузка системы...</p>
+    </div>
+
+    <!-- Экран входа -->
+    <div id="loginScreen" class="screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🏨 Гранд Отель</h1>
+                <p class="subtitle">Система управления гостиницей</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <span class="icon">👤</span>
+                        Логин
+                    </label>
+                    <input type="text" id="username" placeholder="Введите логин" required autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <span class="icon">🔒</span>
+                        Пароль
+                    </label>
+                    <input type="password" id="password" placeholder="Введите пароль" required autocomplete="current-password">
+                    <button type="button" class="toggle-password" title="Показать пароль">👁️</button>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Запомнить меня</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-block">
+                    <span>Войти в систему</span>
+                    <span class="arrow">→</span>
+                </button>
+                
+                <div class="login-footer">
+                    <p class="hint">
+                        <strong>Демо доступ:</strong><br>
+                        Логин: admin / Пароль: admin123<br>
+                        <small>(или любой пользователь из users.json)</small>
+                    </p>
+                </div>
+            </form>
+            
+            <div class="hotel-info">
+                <p>📍 г. Москва, ул. Примерная, д. 123</p>
+                <p>📞 +7 (495) 123-45-67</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Главный экран -->
+    <div id="mainScreen" class="screen">
+        <!-- Боковое меню -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>🏨 Гранд Отель</h2>
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span>
+                    <span class="text">Дашборд</span>
+                </a>
+                <a href="#" class="nav-item" data-page="rooms">
+                    <span class="icon">🚪</span>
+                    <span class="text">Номерной фонд</span>
+                </a>
+                <a href="#" class="nav-item" data-page="bookings">
+                    <span class="icon">📅</span>
+                    <span class="text">Бронирования</span>
+                </a>
+                <a href="#" class="nav-item" data-page="guests">
+                    <span class="icon">👥</span>
+                    <span class="text">Гости</span>
+                </a>
+                <a href="#" class="nav-item" data-page="services">
+                    <span class="icon">🛎️</span>
+                    <span class="text">Услуги</span>
+                </a>
+                <a href="#" class="nav-item" data-page="staff">
+                    <span class="icon">👨‍💼</span>
+                    <span class="text">Персонал</span>
+                </a>
+                <a href="#" class="nav-item" data-page="finance">
+                    <span class="icon">💰</span>
+                    <span class="text">Финансы</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <span class="icon">📈</span>
+                    <span class="text">Отчеты</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span class="icon">⚙️</span>
+                    <span class="text">Настройки</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info-mini">
+                    <div class="avatar">👤</div>
+                    <div class="info">
+                        <div class="name" id="sidebarUserName">Admin</div>
+                        <div class="role" id="sidebarUserRole">Администратор</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="sidebarLogout">
+                    <span class="icon">🚪</span>
+                    <span>Выйти</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Верхняя панель -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1 id="pageTitle">Дашборд</h1>
+                    <div class="breadcrumbs" id="breadcrumbs">
+                        <span>Главная</span>
+                        <span class="separator">/</span>
+                        <span>Дашборд</span>
+                    </div>
+                </div>
+                
+                <div class="top-bar-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="🔍 Поиск..." id="globalSearch">
+                    </div>
+                    
+                    <div class="notifications">
+                        <button class="icon-btn" title="Уведомления">
+                            🔔
+                            <span class="badge" id="notificationCount">3</span>
+                        </button>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn-primary" id="quickBookingBtn">
+                            <span>📝</span>
+                            <span>Быстрое бронирование</span>
+                        </button>
+                    </div>
+                    
+                    <div class="user-menu">
+                        <button class="user-btn" id="userMenuBtn">
+                            <span class="avatar">👤</span>
+                            <span id="topUserName">Admin</span>
+                            <span class="arrow">▼</span>
+                        </button>
+                        <div class="dropdown-menu" id="userDropdown">
+                            <a href="#" data-action="profile">👤 Профиль</a>
+                            <a href="#" data-action="settings">⚙️ Настройки</a>
+                            <hr>
+                            <a href="#" data-action="logout">🚪 Выйти</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Контент страниц -->
+            <div class="page-container">
+                <!-- Дашборд -->
+                <div id="dashboardPage" class="page active">
+                    <!-- Статистика -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🚪</div>
+                            <div class="stat-content">
+                                <h3>Всего номеров</h3>
+                                <p class="stat-value" id="statTotalRooms">0</p>
+                                <small id="statFreeRooms">Свободно: 0</small>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-content">
+                                <h3>Загрузка</h3>
+                                <p class="stat-value" id="statOccupancy">0%</p>
+                                <small id="statOccupiedRooms">Занято: 0</small>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-content">
+                                <h3>Доход (месяц)</h3>
+                                <p class="stat-value" id="statMonthlyRevenue">0 ₽</p>
+                                <small id="statTodayRevenue">Сегодня: 0 ₽</small>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <h3>Гостей сейчас</h3>
+                                <p class="stat-value" id="statCurrentGuests">0</p>
+                                <small id="statTodayArrivals">Заездов сегодня: 0</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Графики -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>📈 Загрузка по месяцам</h3>
+                            <canvas id="occupancyChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3>💰 Доходы по категориям</h3>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Таблицы -->
+                    <div class="dashboard-tables">
+                        <div class="table-card">
+                            <div class="card-header">
+                                <h3>🛎️ Сегодняшние заезды</h3>
+                                <a href="#" data-page="bookings">Все →</a>
+                            </div>
+                            <div class="table-container" id="todayArrivalsTable">
+                                <!-- Динамическое содержимое -->
+                            </div>
+                        </div>
+                        
+                        <div class="table-card">
+                            <div class="card-header">
+                                <h3>🚪 Сегодняшние выезды</h3>
+                                <a href="#" data-page="bookings">Все →</a>
+                            </div>
+                            <div class="table-container" id="todayDeparturesTable">
+                                <!-- Динамическое содержимое -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Номерной фонд -->
+                <div id="roomsPage" class="page">
+                    <div class="page-header">
+                        <h2>🚪 Управление номерным фондом</h2>
+                        <div class="page-actions">
+                            <button class="btn-secondary" id="filterRoomsBtn">
+                                <span>🔍</span> Фильтры
+                            </button>
+                            <button class="btn-primary" id="addRoomBtn">
+                                <span>➕</span> Добавить номер
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Фильтры -->
+                    <div class="filters-panel" id="roomsFilters" style="display: none;">
+                        <div class="filter-group">
+                            <label>Категория:</label>
+                            <select id="filterCategory">
+                                <option value="">Все</option>
+                                <option value="Стандарт">Стандарт</option>
+                                <option value="Полулюкс">Полулюкс</option>
+                                <option value="Люкс">Люкс</option>
+                                <option value="Президентский">Президентский</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Статус:</label>
+                            <select id="filterStatus">
+                                <option value="">Все</option>
+                                <option value="Свободен">Свободен</option>
+                                <option value="Занят">Занят</option>
+                                <option value="На ремонте">На ремонте</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Этаж:</label>
+                            <select id="filterFloor">
+                                <option value="">Все</option>
+                                <option value="1">1 этаж</option>
+                                <option value="2">2 этаж</option>
+                                <option value="3">3 этаж</option>
+                                <option value="4">4 этаж</option>
+                            </select>
+                        </div>
+                        <div class="filter-actions">
+                            <button class="btn-primary btn-sm" id="applyFilters">Применить</button>
+                            <button class="btn-secondary btn-sm" id="resetFilters">Сбросить</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Сетка номеров -->
+                    <div class="rooms-legend">
+                        <span class="legend-item"><span class="color-box free"></span> Свободен</span>
+                        <span class="legend-item"><span class="color-box occupied"></span> Занят</span>
+                        <span class="legend-item"><span class="color-box maintenance"></span> На ремонте</span>
+                        <span class="legend-item"><span class="color-box recommended"></span> Рекомендуем</span>
+                    </div>
+                    
+                    <div class="rooms-grid" id="roomsGrid">
+                        <!-- Динамическое содержимое -->
+                    </div>
+                </div>
+                
+                <!-- Бронирования -->
+                <div id="bookingsPage" class="page">
+                    <div class="page-header">
+                        <h2>📅 Управление бронированиями</h2>
+                        <div class="page-actions">
+                            <button class="btn-secondary" id="calendarViewBtn">
+                                <span>📅</span> Календарь
+                            </button>
+                            <button class="btn-primary" id="newBookingBtn">
+                                <span>➕</span> Новое бронирование
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Вкладки бронирований -->
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="activeBookings">Активные</button>
+                        <button class="tab-btn" data-tab="upcomingBookings">Предстоящие</button>
+                        <button class="tab-btn" data-tab="completedBookings">Завершенные</button>
+                        <button class="tab-btn" data-tab="cancelledBookings">Отмененные</button>
+                    </div>
+                    
+                    <!-- Список бронирований -->
+                    <div class="bookings-container">
+                        <div id="activeBookings" class="tab-content active">
+                            <div class="bookings-list" id="activeBookingsList">
+                                <!-- Динамическое содержимое -->
+                            </div>
+                        </div>
+                        
+                        <div id="upcomingBookings" class="tab-content">
+                            <div class="bookings-list" id="upcomingBookingsList">
+                                <!-- Динамическое содержимое -->
+                            </div>
+                        </div>
+                        
+                        <div id="completedBookings" class="tab-content">
+                            <div class="bookings-list" id="completedBookingsList">
+                                <!-- Динамическое содержимое -->
+                            </div>
+                        </div>
+                        
+                        <div id="cancelledBookings" class="tab-content">
+                            <div class="bookings-list" id="cancelledBookingsList">
+                                <!-- Динамическое содержимое -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Гости -->
+                <div id="guestsPage" class="page">
+                    <div class="page-header">
+                        <h2>👥 База гостей</h2>
+                        <div class="page-actions">
+                            <button class="btn-secondary" id="exportGuestsBtn">
+                                <span>📥</span> Экспорт
+                            </button>
+                            <button class="btn-primary" id="addGuestBtn">
+                                <span>➕</span> Добавить гостя
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Поиск гостей -->
+                    <div class="search-bar">
+                        <input type="text" placeholder="🔍 Поиск по имени, телефону или email..." id="guestSearch">
+                    </div>
+                    
+                    <!-- Список гостей -->
+                    <div class="guests-list" id="guestsList">
+                        <!-- Динамическое содержимое -->
+                    </div>
+                </div>
+                
+                <!-- Остальные страницы (заглушки) -->
+                <div id="servicesPage" class="page">
+                    <div class="page-header">
+                        <h2>🛎️ Дополнительные услуги</h2>
+                    </div>
+                    <p class="placeholder-text">Страница в разработке</p>
+                </div>
+                
+                <div id="staffPage" class="page">
+                    <div class="page-header">
+                        <h2>👨‍💼 Управление персоналом</h2>
+                    </div>
+                    <p class="placeholder-text">Страница в разработке</p>
+                </div>
+                
+                <div id="financePage" class="page">
+                    <div class="page-header">
+                        <h2>💰 Финансовый учет</h2>
+                    </div>
+                    <p class="placeholder-text">Страница в разработке</p>
+                </div>
+                
+                <div id="reportsPage" class="page">
+                    <div class="page-header">
+                        <h2>📈 Отчеты</h2>
+                    </div>
+                    <p class="placeholder-text">Страница в разработке</p>
+                </div>
+                
+                <div id="settingsPage" class="page">
+                    <div class="page-header">
+                        <h2>⚙️ Настройки системы</h2>
+                    </div>
+                    <p class="placeholder-text">Страница в разработке</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Модальные окна -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+    
+    <!-- Модальное окно добавления/редактирования номера -->
+    <div id="roomModal" class="modal">
+        <div class="modal-header">
+            <h3 id="roomModalTitle">Добавить номер</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="roomForm">
+                <input type="hidden" id="roomId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Номер комнаты *</label>
+                        <input type="text" id="roomNumberInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Категория *</label>
+                        <select id="roomCategoryInput" required>
+                            <option value="">Выберите</option>
+                            <option value="Стандарт">Стандарт</option>
+                            <option value="Полулюкс">Полулюкс</option>
+                            <option value="Люкс">Люкс</option>
+                            <option value="Президентский">Президентский</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Цена за ночь (₽) *</label>
+                        <input type="number" id="roomPriceInput" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Количество мест *</label>
+                        <input type="number" id="roomBedsInput" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Этаж</label>
+                        <input type="number" id="roomFloorInput" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Площадь (м²)</label>
+                        <input type="number" id="roomAreaInput" min="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="roomDescriptionInput" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Удобства</label>
+                    <div class="amenities-grid">
+                        <label><input type="checkbox" value="Wi-Fi"> Wi-Fi</label>
+                        <label><input type="checkbox" value="Телевизор"> Телевизор</label>
+                        <label><input type="checkbox" value="Кондиционер"> Кондиционер</label>
+                        <label><input type="checkbox" value="Душ"> Душ</label>
+                        <label><input type="checkbox" value="Ванна"> Ванна</label>
+                        <label><input type="checkbox" value="Джакузи"> Джакузи</label>
+                        <label><input type="checkbox" value="Мини-бар"> Мини-бар</label>
+                        <label><input type="checkbox" value="Сейф"> Сейф</label>
+                        <label><input type="checkbox" value="Балкон"> Балкон</label>
+                        <label><input type="checkbox" value="Рабочий стол"> Рабочий стол</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Статус</label>
+                    <select id="roomStatusInput">
+                        <option value="Свободен">Свободен</option>
+                        <option value="Занят">Занят</option>
+                        <option value="На ремонте">На ремонте</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" id="cancelRoomBtn">Отмена</button>
+            <button type="submit" class="btn-primary" form="roomForm">Сохранить</button>
+        </div>
+    </div>
+    
+    <!-- Модальное окно бронирования -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-header">
+            <h3>Новое бронирование</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Номер *</label>
+                        <select id="bookingRoomSelect" required>
+                            <option value="">Выберите номер</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Количество гостей *</label>
+                        <input type="number" id="bookingGuests" min="1" value="1" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Дата заезда *</label>
+                        <input type="date" id="bookingCheckIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Дата выезда *</label>
+                        <input type="date" id="bookingCheckOut" required>
+                    </div>
+                </div>
+                
+                <div class="price-preview" id="pricePreview">
+                    <div class="price-details">
+                        <span>Ночей: <span id="previewNights">0</span></span>
+                        <span>Базовая цена: <span id="previewBasePrice">0</span> ₽</span>
+                        <span>Сезонный коэффициент: <span id="previewSeasonal">1.0</span>x</span>
+                    </div>
+                    <div class="total-price">
+                        Итого: <span id="previewTotalPrice">0</span> ₽
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Имя гостя *</label>
+                    <input type="text" id="bookingGuestName" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" id="bookingGuestPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="bookingGuestEmail">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Особые пожелания</label>
+                    <textarea id="bookingSpecialRequests" rows="2"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Статус оплаты</label>
+                    <select id="bookingPaymentStatus">
+                        <option value="Ожидает оплаты">Ожидает оплаты</option>
+                        <option value="Частичная оплата">Частичная оплата</option>
+                        <option value="Оплачено">Оплачено</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" id="cancelBookingBtn">Отмена</button>
+            <button type="submit" class="btn-primary" form="bookingForm">Создать бронирование</button>
+        </div>
+    </div>
+    
+    <!-- Загрузка модулей -->
+    <script src="modules/rooms.js"></script>
+    <script src="modules/bookings.js"></script>
+    <script src="modules/pricing.js"></script>
+    <script src="modules/auth.js"></script>
+    
+    <!-- Chart.js для графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Главный скрипт -->
+    <script src="script.js"></script>
+</body>
+</html>

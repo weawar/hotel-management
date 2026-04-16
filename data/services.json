@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "name": "Завтрак в номер",
+    "category": "Питание",
+    "price": 500,
+    "description": "Континентальный завтрак с доставкой в номер",
+    "available": true,
+    "servingTime": "07:00-11:00"
+  },
+  {
+    "id": 2,
+    "name": "Обед",
+    "category": "Питание",
+    "price": 800,
+    "description": "Бизнес-ланч в ресторане отеля",
+    "available": true,
+    "servingTime": "12:00-16:00"
+  },
+  {
+    "id": 3,
+    "name": "Ужин",
+    "category": "Питание",
+    "price": 1200,
+    "description": "Ужин от шеф-повара",
+    "available": true,
+    "servingTime": "18:00-22:00"
+  },
+  {
+    "id": 4,
+    "name": "Трансфер в аэропорт",
+    "category": "Транспорт",
+    "price": 1500,
+    "description": "Индивидуальный трансфер на автомобиле бизнес-класса",
+    "available": true,
+    "requiresBooking": true
+  },
+  {
+    "id": 5,
+    "name": "Трансфер с вокзала",
+    "category": "Транспорт",
+    "price": 1000,
+    "description": "Встреча на вокзале с табличкой",
+    "available": true,
+    "requiresBooking": true
+  },
+  {
+    "id": 6,
+    "name": "Экскурсия по городу",
+    "category": "Развлечения",
+    "price": 2000,
+    "description": "Обзорная экскурсия с гидом (3 часа)",
+    "available": true,
+    "requiresBooking": true,
+    "duration": "3 часа"
+  },
+  {
+    "id": 7,
+    "name": "Прачечная",
+    "category": "Бытовые услуги",
+    "price": 600,
+    "description": "Стирка и глажка белья (до 5 кг)",
+    "available": true
+  },
+  {
+    "id": 8,
+    "name": "Химчистка",
+    "category": "Бытовые услуги",
+    "price": 1200,
+    "description": "Химическая чистка одежды",
+    "available": true,
+    "duration": "24 часа"
+  },
+  {
+    "id": 9,
+    "name": "Спа-процедуры",
+    "category": "Спа и wellness",
+    "price": 2500,
+    "description": "Расслабляющий массаж (60 минут)",
+    "available": true,
+    "requiresBooking": true,
+    "duration": "60 минут"
+  },
+  {
+    "id": 10,
+    "name": "Аренда конференц-зала",
+    "category": "Бизнес",
+    "price": 5000,
+    "description": "Зал для переговоров на 20 человек (4 часа)",
+    "available": true,
+    "requiresBooking": true,
+    "capacity": 20
+  },
+  {
+    "id": 11,
+    "name": "Парковка",
+    "category": "Парковка",
+    "price": 300,
+    "description": "Охраняемая парковка (сутки)",
+    "available": true
+  },
+  {
+    "id": 12,
+    "name": "Дополнительная кровать",
+    "category": "Размещение",
+    "price": 800,
+    "description": "Раскладная кровать в номер",
+    "available": true
+  },
+  {
+    "id": 13,
+    "name": "Детская кроватка",
+    "category": "Размещение",
+    "price": 0,
+    "description": "Бесплатно по запросу",
+    "available": true
+  },
+  {
+    "id": 14,
+    "name": "Мини-бар",
+    "category": "Питание",
+    "price": 0,
+    "description": "Напитки и закуски (оплата по факту потребления)",
+    "available": true
+  },
+  {
+    "id": 15,
+    "name": "Room service (круглосуточно)",
+    "category": "Обслуживание",
+    "price": 0,
+    "description": "Доставка еды и напитков в номер (по меню)",
+    "available": true
+  }
+]
